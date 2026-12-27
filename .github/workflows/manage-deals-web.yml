@@ -1,0 +1,131 @@
+name: Manage deals (web form)
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Choose what to do after checking the original offer'
+        required: true
+        type: choice
+        options:
+          - approve candidate
+          - reject candidate
+          - add manual offer
+          - reverify deal
+          - remove deal
+      id:
+        description: 'Candidate ID for approve/reject; deal ID for reverify/remove'
+        required: false
+        type: string
+      source_id:
+        description: 'For add manual offer: tracked brand ID from sources.json'
+        required: false
+        type: string
+      offer_url:
+        description: 'For add manual offer: original HTTPS offer link'
+        required: false
+        type: string
+      title:
+        description: 'For approve/add: verified offer title'
+        required: false
+        type: string
+      end_date:
+        description: 'Brand-stated expiration YYYY-MM-DD; otherwise leave empty'
+        required: false
+        type: string
+      code:
+        description: 'Public promo code, if any'
+        required: false
+        type: string
+      details:
+        description: 'Conditions, eligibility, minimum spend or giveaway rules'
+        required: false
+        type: string
+      category:
+        description: 'Optional category; blank uses the brand category'
+        required: false
+        type: string
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dealbari-pages
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply review decision
+        env:
+          ACTION: ${{ inputs.action }}
+          IDENTIFIER: ${{ inputs.id }}
+          SOURCE_ID: ${{ inputs.source_id }}
+          OFFER_URL: ${{ inputs.offer_url }}
+          TITLE: ${{ inputs.title }}
+          END_DATE: ${{ inputs.end_date }}
+          CODE: ${{ inputs.code }}
+          DETAILS: ${{ inputs.details }}
+          CATEGORY: ${{ inputs.category }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from datetime import datetime, timezone, date
+          from pathlib import Path
+
+          value = lambda key: os.environ.get(key, '').strip()
+          action = value('ACTION')
+          identifier = value('IDENTIFIER')
+          if action in ('approve candidate', 'reject candidate', 'remove deal', 'reverify deal') and not identifier:
+              sys.exit('A candidate/deal ID is required for this action.')
+
+          if action == 'reverify deal':
+              path = Path('docs/data/deals.json')
+              deals = json.loads(path.read_text(encoding='utf-8'))
+              deal = next((item for item in deals if item['id'] == identifier), None)
+              if deal is None:
+                  sys.exit('Deal ID not found.')
+              if deal.get('expires_at') and deal['expires_at'] < date.today().isoformat():
+                  sys.exit('This deal is already expired; do not reverify it.')
+              deal['verified_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+              path.write_text(json.dumps(deals, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+              print('Reverified', identifier, 'after operator checked the original offer.')
+          else:
+              if action == 'approve candidate':
+                  command = ['approve', identifier]
+              elif action == 'reject candidate':
+                  command = ['reject', identifier]
+              elif action == 'remove deal':
+                  command = ['remove', identifier]
+              elif action == 'add manual offer':
+                  if not value('SOURCE_ID') or not value('OFFER_URL'):
+                      sys.exit('Source ID and official offer URL are required.')
+                  command = ['add', value('SOURCE_ID'), value('OFFER_URL')]
+              else:
+                  sys.exit('Unknown action.')
+              if action in ('approve candidate', 'add manual offer'):
+                  if not value('TITLE'):
+                      sys.exit('A verified offer title is required.')
+                  command += ['--title', value('TITLE')]
+                  for key, flag in [('END_DATE','--ends'), ('CODE','--code'), ('DETAILS','--details'), ('CATEGORY','--category')]:
+                      if value(key):
+                          command += [flag, value(key)]
+              subprocess.run([sys.executable, 'scripts/manage.py', *command], check=True)
+          PY
+      - name: Save decision to repository
+        run: |
+          git config user.name 'dealbari-bot'
+          git config user.email 'dealbari-bot@users.noreply.github.com'
+          git add docs/data/deals.json data/candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'content: review a deal'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
