@@ -1,0 +1,34 @@
+name: Send daily verified-deals digest
+on:
+  schedule:
+    - cron: '37 3 * * *' # 09:37 Bangladesh time; only sends when new approved deals exist
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dealbari-digest
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create and send Brevo marketing campaign
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+        run: python scripts/send_digest.py
+      - name: Record sent deal IDs (never subscriber addresses)
+        run: |
+          git config user.name 'dealbari-bot'
+          git config user.email 'dealbari-bot@users.noreply.github.com'
+          git add data/digest_log.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: record sent digest'
+            git push
+          fi
