@@ -1,0 +1,100 @@
+name: Add tracked site (web form)
+on:
+  workflow_dispatch:
+    inputs:
+      site_id:
+        description: 'Short lowercase ID, e.g. my-brand'
+        required: true
+        type: string
+      name:
+        description: 'Brand name shown to visitors'
+        required: true
+        type: string
+      region:
+        description: 'Where the brand is based'
+        required: true
+        type: choice
+        options:
+          - Bangladesh
+          - International
+      category:
+        description: 'Category, e.g. Fashion, Beauty, Books'
+        required: true
+        type: string
+      homepage:
+        description: 'Verified official HTTPS website URL'
+        required: true
+        type: string
+      notes:
+        description: 'Optional reason for adding this brand'
+        required: false
+        type: string
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dealbari-pages
+  cancel-in-progress: false
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add approved site as manual review
+        env:
+          SITE_ID: ${{ inputs.site_id }}
+          SITE_NAME: ${{ inputs.name }}
+          SITE_REGION: ${{ inputs.region }}
+          SITE_CATEGORY: ${{ inputs.category }}
+          SITE_HOMEPAGE: ${{ inputs.homepage }}
+          SITE_NOTES: ${{ inputs.notes }}
+        run: |
+          python - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          value = lambda key: os.environ.get(key, '').strip()
+          sid = value('SITE_ID').lower()
+          name = value('SITE_NAME')
+          region = value('SITE_REGION')
+          category = value('SITE_CATEGORY')
+          homepage = value('SITE_HOMEPAGE')
+          notes = value('SITE_NOTES')
+          if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', sid) or len(sid) > 60:
+              sys.exit('Site ID must be short lowercase words separated by hyphens.')
+          if not name or len(name) > 90 or not category or len(category) > 60:
+              sys.exit('Brand name and category are required and must be short.')
+          if region not in ('Bangladesh', 'International'):
+              sys.exit('Choose Bangladesh or International.')
+          parsed = urlparse(homepage)
+          if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password or len(homepage) > 500:
+              sys.exit('Use the verified official HTTPS website URL.')
+          path = Path('docs/data/sources.json')
+          sources = json.loads(path.read_text(encoding='utf-8'))
+          if any(item['id'] == sid for item in sources):
+              sys.exit('That Site ID already exists in the watchlist.')
+          if any(item['homepage'].rstrip('/').lower() == homepage.rstrip('/').lower() for item in sources):
+              sys.exit('That exact official website is already tracked.')
+          sources.append({'id': sid, 'name': name, 'region': region, 'category': category,
+                          'homepage': homepage, 'scan_url': '', 'mode': 'manual',
+                          'notes': notes[:300] or 'Reviewed manually; no automated collection.'})
+          path.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print('Added', name, 'to the manual-review watchlist:', homepage)
+          PY
+      - name: Save the watchlist
+        run: |
+          git config user.name 'dealbari-bot'
+          git config user.email 'dealbari-bot@users.noreply.github.com'
+          git add docs/data/sources.json
+          git commit -m 'content: add reviewed tracked site'
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
