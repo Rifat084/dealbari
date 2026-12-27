@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="DealBari tracks original brand offers, with sources, expiry dates and a human review step.">
+  <title>DealBari — Real deals. Original sources.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="spark">✳</span> FIND THE OFFER. CHECK THE SOURCE. KEEP THE GOOD STUFF. <span class="spark">✳</span></div>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="DealBari home"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>dealbari<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="#deals">Deals</a><a href="#watchlist">Watchlist</a><a href="#how">How it works</a></nav>
+    <a class="nav-cta" href="#newsletter">Get the digest <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY DEAL RADAR <span class="tiny-star">✳</span> BANGLADESH & BEYOND</div>
+        <h1>The good deals<br>are <em>out there.</em><br>We find them.</h1>
+        <p class="hero-lead">A quieter way to find offers from brands worth knowing. Direct links, honest expiry dates, and no mystery coupon codes.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#deals">Explore deals <span>↗</span></a><a class="text-link" href="#watchlist">See what we track <span>↗</span></a></div>
+        <div class="hero-note"><span class="pulse"></span> Checked four times daily. Published only after review.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of the deal discovery process">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="radar-axis axis-horizontal"></div><div class="radar-axis axis-vertical"></div>
+        <div class="art-label label-top"><span class="live-dot"></span> SCANNING THE GOOD STUFF</div>
+        <div class="radar-center"><span class="crosshair">✳</span><span>DEAL<br>RADAR</span></div>
+        <div class="orbit-point point-one"></div><div class="orbit-point point-two"></div><div class="orbit-point point-three"></div>
+        <div class="art-stamp">100%<br><span>ORIGINAL<br>SOURCES</span></div>
+        <div class="art-label label-bottom">LESS NOISE. MORE YES. <span>↗</span></div>
+        <div class="art-coordinate coordinate-one">23°48′N</div><div class="art-coordinate coordinate-two">BDT / GLOBAL</div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-inner">GOOD DEALS, NO GUESSWORK <span>✳</span> VERIFIED BEFORE SHARING <span>✳</span> DIRECT TO THE BRAND <span>✳</span> GOOD DEALS, NO GUESSWORK <span>✳</span> VERIFIED BEFORE SHARING <span>✳</span> DIRECT TO THE BRAND <span>✳</span></div></div>
+    <section id="deals" class="deals-section wrap section-space">
+      <div class="section-heading"><div><div class="kicker"><span class="kicker-square"></span> THE GOOD FINDS / 01</div><h2>Deals worth <em>a look.</em></h2><p>Every listing links to the original brand page. Always check the latest terms before you buy.</p></div><div class="section-meta"><span class="meta-label">LAST SCAN</span><strong id="last-scan">Not run yet</strong><span class="meta-small" id="scan-summary">Getting the radar ready</span></div></div>
+      <div class="filters"><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 5 5"></path></svg><input id="search" type="search" placeholder="Search brands, offers, codes..." aria-label="Search deals"></label><div class="filter-buttons" role="group" aria-label="Filter deals"><button class="filter active" data-filter="all">All deals</button><button class="filter" data-filter="Bangladesh">Bangladesh</button><button class="filter" data-filter="International">International</button><button class="filter" data-filter="Codes">Promo codes</button></div></div>
+      <div id="deal-count" class="result-count" aria-live="polite"></div>
+      <div id="deals-list" class="deals-grid" aria-live="polite"></div>
+    </section>
+    <section class="principle-band"><div class="wrap principle-inner"><div class="principle-symbol">✳</div><div><p class="band-kicker">THE DEALBARI PROMISE</p><h2>If we can't trace it,<br><em>we won't post it.</em></h2></div><p>Deals should lead somewhere real. We keep the source visible, show what we know about expiry, and leave the final decision with you.</p></div></section>
+    <section id="watchlist" class="watchlist-section wrap section-space"><div class="section-heading watchlist-heading"><div><div class="kicker"><span class="kicker-square"></span> THE WATCHLIST / 02</div><h2>Brands on <em>our radar.</em></h2><p>Local favorites, independent names, and international brands. “Manual” means we check that source ourselves; it is not being auto-scraped.</p></div><div class="watchlist-total"><strong id="source-count">—</strong><span>sites tracked</span></div></div><div class="source-key"><span><i class="status-marker automatic"></i> Automatic checks</span><span><i class="status-marker manual"></i> Manual review</span><span><i class="status-marker attention"></i> Needs attention</span></div><div id="source-list" class="source-list"></div><div class="suggest-strip"><div class="suggest-illustration" aria-hidden="true">↗</div><div><strong>Know a brand we should watch?</strong><p>Big name or little gem—we're all ears. Every suggestion is reviewed before it joins the list.</p></div><a id="suggest-link" class="button button-outline" href="#suggest">Suggest a site <span>↗</span></a></div></section>
+    <section id="how" class="how-section"><div class="wrap section-space"><div class="kicker"><span class="kicker-square"></span> THE METHOD / 03</div><div class="how-head"><h2>Simple on purpose.<br><em>Useful by design.</em></h2><p>No endless alerts or “secret deals” that don't work. A straightforward process from source to shortlist.</p></div><div class="steps"><article class="step"><span class="step-number">01 / DISCOVER</span><div class="step-icon">◎</div><h3>Watch the originals.</h3><p>Selected official sites are checked four times a day. Other sources, including social pages, stay on manual review.</p></article><article class="step"><span class="step-number">02 / REVIEW</span><div class="step-icon">⌁</div><h3>Keep it honest.</h3><p>Potential offers go into a review queue. We check the link, dates, conditions, and whether the deal is relevant.</p></article><article class="step"><span class="step-number">03 / SHARE</span><div class="step-icon">↗</div><h3>Go straight there.</h3><p>See the original offer, expiry when stated, and key terms. No maze of redirects between you and the brand.</p></article></div></div></section>
+    <section id="suggest" class="suggest-section wrap section-space"><div class="suggest-panel"><div><div class="kicker light"><span class="kicker-square"></span> HELP THE RADAR GROW</div><h2>A good brand<br>we've <em>missed?</em></h2><p>Tell us who and where to find them. Suggestions never appear on the site until they are checked.</p></div><div class="suggest-form-wrap"><form id="suggest-form"><label for="brand-input">BRAND NAME</label><input id="brand-input" name="brand" maxlength="80" placeholder="e.g. a local favorite" required><label for="url-input">OFFICIAL WEBSITE OR SOCIAL PAGE</label><input id="url-input" name="url" type="url" placeholder="https://..." required><button class="button button-accent" type="submit">Send suggestion <span>↗</span></button><p class="form-note" id="suggest-note">Suggestions open once a form or GitHub repository is connected.</p></form><a id="external-suggestion" class="external-suggestion" hidden target="_blank" rel="noopener noreferrer">Open the public suggestion form ↗</a></div></div></section>
+    <section id="newsletter" class="newsletter-section"><div class="wrap newsletter-inner"><div class="newsletter-art" aria-hidden="true"><div class="envelope"><span>✳</span><div class="envelope-flap"></div></div><div class="mail-orbit">DAILY / DIRECT / DONE</div></div><div class="newsletter-copy"><div class="kicker"><span class="kicker-square"></span> THE DAILY DIGEST / 04</div><h2>Good news for<br><em>your inbox.</em></h2><p>New, reviewed offers in one tidy email when there is something worth sharing. No spam. Unsubscribe whenever you like.</p><div id="signup-unconfigured" class="newsletter-placeholder"><label for="email-placeholder">YOUR EMAIL ADDRESS</label><div class="placeholder-input"><input id="email-placeholder" type="email" placeholder="you@example.com" disabled><button type="button" disabled>Coming soon ↗</button></div><small>Email signup opens after the mailing list is connected.</small></div><div id="signup-embed" class="signup-embed" hidden></div><a id="signup-hosted" class="button button-dark hosted-signup" target="_blank" rel="noopener noreferrer" hidden>Subscribe to daily updates ↗</a><p class="privacy-note">Only the email needed for the digest. Confirmation required. Unsubscribe link in every email.</p></div></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-main"><div><a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>dealbari<span class="brand-dot">.</span></span></a><p>Good deals. Original sources.<br>Made with a little more care.</p></div><div class="footer-links"><div><span>EXPLORE</span><a href="#deals">Current deals</a><a href="#watchlist">Tracked sites</a><a href="#how">How it works</a></div><div><span>CONNECT</span><a href="#suggest">Suggest a brand</a><a href="#newsletter">Email digest</a><a href="privacy.html">Privacy & policy</a><a id="repo-link" hidden target="_blank" rel="noopener noreferrer">GitHub project ↗</a><a id="contact-link" hidden>Contact</a></div></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> DEALBARI. INDEPENDENT DEAL DISCOVERY.</span><span>PRICES & OFFERS CAN CHANGE. ALWAYS CHECK THE BRAND'S TERMS.</span></div></footer>
+</body>
+</html>

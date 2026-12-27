@@ -1,0 +1,78 @@
+[
+  {
+    "id": "yellow",
+    "name": "YELLOW",
+    "region": "Bangladesh",
+    "category": "Fashion",
+    "homepage": "https://www.yellowclothing.net/",
+    "scan_url": "https://www.yellowclothing.net/",
+    "mode": "auto",
+    "notes": "Official storefront; candidate links require review."
+  },
+  {
+    "id": "kay-kraft",
+    "name": "Kay Kraft",
+    "region": "Bangladesh",
+    "category": "Fashion",
+    "homepage": "https://www.kaykraft.com/",
+    "scan_url": "https://www.kaykraft.com/",
+    "mode": "auto",
+    "notes": "Official store; candidate links require review.",
+    "offer_listing_urls": [
+      "https://www.kaykraft.com/product-category/sale/"
+    ]
+  },
+  {
+    "id": "shajgoj",
+    "name": "Shajgoj",
+    "region": "Bangladesh",
+    "category": "Beauty",
+    "homepage": "https://shop.shajgoj.com/",
+    "scan_url": "https://shop.shajgoj.com/",
+    "mode": "auto",
+    "notes": "Official shop; candidate links require review.",
+    "offer_listing_urls": [
+      "https://shop.shajgoj.com/product-category/offers"
+    ]
+  },
+  {
+    "id": "aarong",
+    "name": "Aarong",
+    "region": "Bangladesh",
+    "category": "Lifestyle",
+    "homepage": "https://www.aarong.com/bgd",
+    "scan_url": "",
+    "mode": "manual",
+    "notes": "Check official news and social pages manually."
+  },
+  {
+    "id": "rokomari",
+    "name": "Rokomari",
+    "region": "Bangladesh",
+    "category": "Books & more",
+    "homepage": "https://www.rokomari.com/",
+    "scan_url": "",
+    "mode": "manual",
+    "notes": "Automated requests may be blocked; review manually."
+  },
+  {
+    "id": "deshal",
+    "name": "Deshal",
+    "region": "Bangladesh",
+    "category": "Independent fashion",
+    "homepage": "https://www.deshal.net/",
+    "scan_url": "",
+    "mode": "manual",
+    "notes": "Independent local brand; review manually."
+  },
+  {
+    "id": "adidas",
+    "name": "adidas",
+    "region": "International",
+    "category": "Sportswear",
+    "homepage": "https://www.adidas.com/",
+    "scan_url": "",
+    "mode": "manual",
+    "notes": "Regional sale pages and Bangladesh eligibility need manual checks."
+  }
+]
