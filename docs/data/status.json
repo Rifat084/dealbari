@@ -1,20 +1,20 @@
 {
-  "last_scan_at": "2026-12-30T19:42:21Z",
+  "last_scan_at": "2026-12-31T06:44:48Z",
   "last_scan_summary": "Checked approved automatic sources; 0 new review candidates.",
   "sources": {
     "yellow": {
       "state": "checked",
-      "last_checked_at": "2026-12-30T19:42:21Z",
+      "last_checked_at": "2026-12-31T06:44:48Z",
       "message": "Checked; 0 potential offer links found."
     },
     "kay-kraft": {
       "state": "checked",
-      "last_checked_at": "2026-12-30T19:42:21Z",
+      "last_checked_at": "2026-12-31T06:44:48Z",
       "message": "Checked; 17 potential offer links found."
     },
     "shajgoj": {
       "state": "checked",
-      "last_checked_at": "2026-12-30T19:42:21Z",
+      "last_checked_at": "2026-12-31T06:44:48Z",
       "message": "Checked; 16 potential offer links found."
     }
   }
